@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OCR + SwinIR Upscale</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Чтение текста с изображения
+        
+      </h1>
+      <p>Загрузи картинку → (опционально) upscale → распознаем текст и покажем его в поле.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label class="file">
+          <input id="fileInput" type="file" accept="image/*" />
+          <span>Выбрать изображение</span>
+        </label>
+
+        <label class="row">
+          <input id="autoUpscale" type="checkbox" checked />
+          <span>Авто-upscale (если изображение маленькое)</span>
+        </label>
+
+        <div class="row">
+          <label>Порог “маленькое” (ширина, px):</label>
+          <input id="minWidth" type="number" min="200" max="4000" value="900" />
+        </div>
+
+        <div class="row">
+          <label>Scale (если модель x4 — оставь 4):</label>
+          <select id="scaleSelect">
+            <option value="2">x2</option>
+            <option value="3">x3</option>
+            <option value="4" selected>x4</option>
+
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Язык OCR:</label>
+          <select id="langSelect">
+            <option value="rus" selected>Русский (rus)</option>
+            <option value="eng">English (eng)</option>
+            <option value="rus+eng">rus+eng</option>
+          </select>
+        </div>
+
+        <div class="buttons">
+          <button id="btnProcess" disabled>Обработать</button>
+          <button id="btnClear" class="secondary">Очистить</button>
+        </div>
+
+        <div class="status">
+          <div id="statusText">Выбери изображение.</div>
+          <progress id="progress" value="0" max="1"></progress>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div class="imgBox">
+          <div class="imgTitle">Оригинал</div>
+          <img id="imgOriginal" alt="" />
+        </div>
+        <div class="imgBox">
+          <div class="imgTitle">После upscale (или оригинал)</div>
+          <img id="imgProcessed" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="result">
+      <h2>Извлечённый текст</h2>
+      <textarea id="textOut" placeholder="Тут появится распознанный текст..."></textarea>
+      <div class="resultActions">
+        <button id="btnCopy">Скопировать</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Бэкенд upscale: http://localhost:8000/upscale</small>
+    </footer>
+  </div>
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

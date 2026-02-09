@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OCR c upscale (SwinIR)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>OCR с upscale (SwinIR x4)</h1>
+      <p>Загрузи изображение → при необходимости upscale → распознаем текст и покажем ниже.</p>
+    </header>
+
+    <section class="card">
+      <div class="left">
+        <label class="fileBtn">
+          <input id="fileInput" type="file" accept="image/*" />
+          <span>Выбрать изображение</span>
+        </label>
+
+        <label class="row">
+          <input id="autoUpscale" type="checkbox" checked />
+          <span>Авто-upscale, если картинка маленькая</span>
+        </label>
+
+        <div class="row">
+          <span class="label">Порог ширины (px):</span>
+          <input id="minWidth" type="number" min="200" max="5000" value="900" />
+        </div>
+
+        <div class="row">
+          <span class="label">Scale:</span>
+          <select id="scaleSelect">
+            <option value="4" selected>x4</option>
+          </select>
+          <span class="hint">(у тебя веса x4)</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Язык OCR:</span>
+          <select id="langSelect">
+            <option value="rus" selected>Русский (rus)</option>
+            <option value="eng">English (eng)</option>
+            <option value="rus+eng">rus+eng</option>
+          </select>
+        </div>
+
+        <div class="btns">
+          <button id="btnProcess" disabled>Обработать</button>
+          <button id="btnClear" class="secondary">Очистить</button>
+        </div>
+
+        <div class="status">
+          <div id="statusText">Выбери изображение.</div>
+          <progress id="progress" value="0" max="1"></progress>
+        </div>
+
+        <details class="tips">
+          <summary>Подсказки</summary>
+          <ul>
+            <li>Сервер upscale должен работать на <code>http://localhost:8000</code>.</li>
+            <li>Если OCR плохо читает — попробуй <code>rus+eng</code> и/или upscale.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="right">
+        <div class="previewGrid">
+          <div class="imgBox">
+            <div class="imgTitle">Оригинал</div>
+            <img id="imgOriginal" alt="" />
+          </div>
+          <div class="imgBox">
+            <div class="imgTitle">После upscale (или оригинал)</div>
+            <img id="imgProcessed" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Извлечённый текст</h2>
+      <textarea id="textOut" placeholder="Тут появится распознанный текст..."></textarea>
+      <div class="resultActions">
+        <button id="btnCopy">Скопировать</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Upscale API: <code>POST http://localhost:8000/upscale</code></small>
+    </footer>
+  </div>
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

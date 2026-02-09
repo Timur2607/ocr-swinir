@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.venv/
+venv/
+env/
+
+# Node / web
+node_modules/
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Model weights (очень большие файлы)
+*.pth
+*.pt
+*.onnx
+
+# Uploads / temp
+tmp/
+uploads/
